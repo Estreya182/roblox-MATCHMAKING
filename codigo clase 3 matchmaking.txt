@@ -1,0 +1,77 @@
+-- ==========================================
+-- 🎮 CEREBRO DEL JUEGO: MATCHMAKING
+-- ==========================================
+
+-- 📝 PASO 1: Conecta los portales
+-- Escribe exactamente los nombres de tus bloques del Workspace (ejemplo: hobi1, arena1)
+local entrada1 = game.Workspace.________
+local entrada2 = game.Workspace.________
+
+local destino1 = game.Workspace.________
+local destino2 = game.Workspace.________
+
+-- Variables de seguridad (¡Zona de alto voltaje, no tocar! ⚡)
+local jugador1 = nil
+local jugador2 = nil
+local conteoIniciado = false
+
+-- 📝 PASO 2: Diseña tu propio letrero de espera
+local cartel = Instance.new("Message")
+cartel.Parent = game.Workspace
+cartel.Text = "________________________" -- Escribe tu mensaje de bienvenida aquí
+
+local function iniciarCombate()
+    conteoIniciado = true
+    
+    -- 📝 PASO 3: Configura la cuenta regresiva
+    cartel.Text = "¡Jugadores listos!"
+    task.wait(____) -- Escribe aquí un número (¿Cuántos segundos quieres que tarde en empezar?)
+    
+    cartel.Text = "3..."
+    task.wait(1)
+    cartel.Text = "2..."
+    task.wait(1)
+    cartel.Text = "1..."
+    task.wait(1)
+    cartel.Text = "________________" -- ¡Escribe el grito de batalla de tu juego aquí!
+    
+    -- 🚀 Teletransportación (¡Magia matemática, no tocar! ⚡)
+    if jugador1 and jugador1.Character and jugador1.Character:FindFirstChild("HumanoidRootPart") then
+        jugador1.Character.HumanoidRootPart.CFrame = destino1.CFrame + Vector3.new(0, 10, 0)
+    end
+    
+    if jugador2 and jugador2.Character and jugador2.Character:FindFirstChild("HumanoidRootPart") then
+        jugador2.Character.HumanoidRootPart.CFrame = destino2.CFrame + Vector3.new(0, 10, 0)
+    end
+    
+    task.wait(2)
+    cartel.Text = "Lobby libre. Esperando retadores..."
+    
+    -- Reiniciamos las sillas
+    jugador1 = nil
+    jugador2 = nil
+    conteoIniciado = false
+end
+
+-- 📡 Sensores de los portales (¡Magia matemática, no tocar! ⚡)
+entrada1.Touched:Connect(function(hit)
+    if conteoIniciado then return end
+    local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+    
+    if player and player ~= jugador2 then
+        jugador1 = player
+        cartel.Text = player.Name .. " entró al portal 1. ¡Falta el rival!"
+        if jugador2 then iniciarCombate() end
+    end
+end)
+
+entrada2.Touched:Connect(function(hit)
+    if conteoIniciado then return end
+    local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+    
+    if player and player ~= jugador1 then
+        jugador2 = player
+        cartel.Text = player.Name .. " entró al portal 2. ¡Falta el rival!"
+        if jugador1 then iniciarCombate() end
+    end
+end)
